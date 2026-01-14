@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Registro de Leads C21</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --c21-gold: #b99861;
+            --c21-black: #252526;
+            --bg-color: #e6e7e8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 20px;
+            display: flex; justify-content: center; min-height: 100vh;
+        }
+
+        .container {
+            width: 100%; max-width: 500px;
+            background: var(--white);
+            border-radius: 30px; padding: 35px 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            align-self: flex-start;
+        }
+
+        .header { text-align: center; margin-bottom: 25px; }
+        .logo-box {
+            background-color: var(--c21-black);
+            width: 80px; height: 60px;
+            margin: 0 auto 15px; border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: 700; font-size: 1.5rem; color: var(--c21-gold);
+        }
+
+        h1 { font-size: 1.2rem; color: var(--c21-black); margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .subtitle { font-size: 0.8rem; color: #666; margin-top: 5px; }
+
+        form { display: flex; flex-direction: column; gap: 18px; }
+
+        label {
+            font-size: 0.65rem; font-weight: 700; color: var(--c21-black);
+            margin-bottom: -12px; margin-left: 5px; text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            width: 100%; padding: 14px 15px;
+            border-radius: 15px; border: 1.5px solid #d1d3d4;
+            font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+            box-sizing: border-box; outline: none; transition: 0.3s;
+            background-color: #fafafa;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--c21-gold);
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(185, 152, 97, 0.15);
+        }
+
+        .switch-area {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f1f2f2; padding: 14px 15px; border-radius: 15px;
+        }
+
+        .switch { position: relative; display: inline-block; width: 44px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc; transition: .4s; border-radius: 22px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px;
+            left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--c21-gold); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .btn-submit {
+            background-color: var(--c21-black); color: var(--c21-gold);
+            border: none; padding: 16px; border-radius: 15px;
+            font-weight: 700; font-size: 1rem; cursor: pointer;
+            margin-top: 10px; transition: 0.3s; text-transform: uppercase;
+        }
+
+        .footer { margin-top: 30px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px; }
+        .footer-line1 { font-size: 0.65rem; color: #666; font-weight: 600; margin-bottom: 4px; }
+        .footer-line2 { font-size: 0.55rem; color: #999; font-style: italic; }
+
+        /* EL TRUCO: Iframe invisible */
+        #f_oculto { width: 0; height: 0; border: 0; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo-box">C21</div>
+        <h1>REGISTRO DE LEADS</h1>
+        <p class="subtitle">Herramienta oficial C21 A&B</p>
+    </div>
+
+    <script type="text/javascript">
+        var enviado = false;
+        function finalizado() {
+            if(enviado) {
+                alert("¡Lead registrado con éxito en el sistema!");
+                window.location.reload();
+            }
+        }
+    </script>
+
+    <iframe name="f_oculto" id="f_oculto" onload="finalizado();"></iframe>
+
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLSc0GeuViF2ZCh-IawWzK-yN4is2Rr0EDzsxP33tQGNMU1k0Cw/formResponse" 
+          method="POST" 
+          target="f_oculto" 
+          onsubmit="enviado=true; document.getElementById('btn_txt').innerText='GUARDANDO...';">
+        
+        <label>Canal de captación</label>
+        <select name="entry.900262357" required>
+            <option value="" disabled selected>Seleccionar canal...</option>
+            <option value="EASYBROKER">EASYBROKER</option>
+            <option value="MARKETPLACE">MARKETPLACE</option>
+            <option value="FACEBOOK">FACEBOOK</option>
+            <option value="INSTAGRAM">INSTAGRAM</option>
+            <option value="LLAMADA">LLAMADA</option>
+            <option value="CAMBACEO">CAMBACEO</option>
+            <option value="MERCADO LIBRE">MERCADO LIBRE</option>
+            <option value="WHATSAPP">WHATSAPP</option>
+            <option value="EMAIL">EMAIL</option>
+            <option value="WEB 21">WEB 21</option>
+        </select>
+
+        <label>Propiedad</label>
+        <input type="text" name="entry.1953178925" placeholder="Nombre o ID de propiedad" required>
+
+        <label>Asesor Asignado</label>
+        <input type="text" name="entry.2141483746" placeholder="Nombre del asesor" required>
+
+        <div class="switch-area">
+            <span style="font-size: 0.75rem; font-weight: 700;">GUARDIA O NO GUARDIA</span>
+            <label class="switch">
+                <input type="checkbox" name="entry.1241988647" value="GUARDIA">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <label>Fecha</label>
+        <input type="date" name="entry.1609790128" required id="currentDate">
+
+        <input type="hidden" name="entry.1183193325" id="currentTime">
+
+        <label>Teléfono / Contacto</label>
+        <input type="tel" name="entry.647189664" placeholder="Ej. 612 117 6791" required>
+
+        <label>Nombre del Cliente</label>
+        <input type="text" name="entry.2023819390" placeholder="Nombre completo" required>
+
+        <label>Nota</label>
+        <textarea name="entry.1159001831" rows="3" placeholder="Detalles adicionales..."></textarea>
+
+        <button type="submit" class="btn-submit" id="btn_txt">GUARDAR REGISTRO</button>
+    </form>
+
+    <div class="footer">
+        <div class="footer-line1">Inmobiliaria en La Paz B.C.S. Oficina perteneciente a franquicia Century 21</div>
+        <div class="footer-line2">*Cada oficina es de propiedad y operación independiente</div>
+    </div>
+</div>
+
+<script>
+    // Rellenar fecha y hora automáticamente
+    const d = new Date();
+    document.getElementById('currentDate').value = d.toISOString().split('T')[0];
+    const h = String(d.getHours()).padStart(2, '0');
+    const m = String(d.getMinutes()).padStart(2, '0');
+    document.getElementById('currentTime').value = h + ":" + m;
+</script>
+
+</body>
+</html>
